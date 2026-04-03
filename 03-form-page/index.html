@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8f9fa; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+
+    .card { background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); max-width: 480px; width: 100%; padding: 40px; }
+    h1 { font-size: 24px; margin-bottom: 6px; }
+    .sub { color: #777; font-size: 14px; margin-bottom: 28px; }
+
+    .field { margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: #444; margin-bottom: 6px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 15px; font-family: inherit; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79,70,229,0.1); }
+    textarea { height: 100px; resize: vertical; }
+
+    .error { color: #dc2626; font-size: 12px; margin-top: 4px; display: none; }
+    .field.invalid input, .field.invalid textarea, .field.invalid select { border-color: #dc2626; }
+    .field.invalid .error { display: block; }
+
+    button { width: 100%; padding: 12px; background: #4f46e5; color: #fff; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; margin-top: 8px; }
+    button:hover { background: #4338ca; }
+    button:disabled { background: #aaa; cursor: not-allowed; }
+
+    .success { text-align: center; padding: 40px 0; }
+    .success .check { font-size: 48px; margin-bottom: 12px; }
+    .success h2 { font-size: 20px; margin-bottom: 8px; }
+    .success p { color: #777; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <form id="contactForm">
+    <h1>Contact Us</h1>
+    <p class="sub">We'll get back to you within 24 hours.</p>
+
+    <div class="field">
+      <label for="name">Full Name *</label>
+      <input type="text" id="name" required>
+      <div class="error">Please enter your name</div>
+    </div>
+
+    <div class="field">
+      <label for="email">Email *</label>
+      <input type="email" id="email" required>
+      <div class="error">Please enter a valid email</div>
+    </div>
+
+    <div class="field">
+      <label for="subject">Subject</label>
+      <select id="subject">
+        <option value="">Select a topic...</option>
+        <option>General Inquiry</option>
+        <option>Support</option>
+        <option>Billing</option>
+        <option>Partnership</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="message">Message *</label>
+      <textarea id="message" required></textarea>
+      <div class="error">Please enter a message</div>
+    </div>
+
+    <button type="submit">Send Message</button>
+  </form>
+</div>
+
+<script>
+const form = document.getElementById('contactForm');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  // Validate
+  let valid = true;
+  form.querySelectorAll('[required]').forEach(input => {
+    const field = input.closest('.field');
+    if (!input.value.trim() || (input.type === 'email' && !/\S+@\S+\.\S+/.test(input.value))) {
+      field.classList.add('invalid');
+      valid = false;
+    } else {
+      field.classList.remove('invalid');
+    }
+  });
+
+  if (!valid) return;
+
+  const btn = form.querySelector('button');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+
+  const data = {
+    name: document.getElementById('name').value,
+    email: document.getElementById('email').value,
+    subject: document.getElementById('subject').value,
+    message: document.getElementById('message').value
+  };
+
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+
+    if (!res.ok) throw new Error('Failed');
+
+    form.innerHTML = `
+      <div class="success">
+        <div class="check">✓</div>
+        <h2>Message Sent!</h2>
+        <p>Thanks ${data.name}, we'll reply within 24 hours.</p>
+      </div>`;
+  } catch {
+    btn.disabled = false;
+    btn.textContent = 'Send Message';
+    alert('Something went wrong. Please try again.');
+  }
+});
+
+// Clear error on input
+form.querySelectorAll('input, textarea').forEach(el => {
+  el.addEventListener('input', () => el.closest('.field').classList.remove('invalid'));
+});
+</script>
+
+</body>
+</html>

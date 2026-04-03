@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bug Fix Demo — Before</title>
+  <style>
+    /* Intentionally broken CSS to demonstrate common bugs */
+    body { font-family: Arial; }
+    .header { background: blue; color: white; padding: 10px; }
+    /* BUG: nav links not visible */
+    .header a { color: blue; }
+    /* BUG: image overflows on mobile */
+    .hero img { width: 1200px; }
+    /* BUG: text overlaps */
+    .content { position: absolute; top: 100px; }
+    .sidebar { position: absolute; top: 100px; left: 0; }
+    /* BUG: button not clickable */
+    .cta-btn { padding: 10px 20px; background: green; color: white; border: none; z-index: -1; position: relative; }
+    /* BUG: footer hidden behind content */
+    footer { position: absolute; bottom: 0; }
+    /* BUG: no mobile responsiveness at all */
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Broken Website</h1>
+    <a href="#">Home</a> <a href="#">About</a> <a href="#">Contact</a>
+  </div>
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200" alt="Hero">
+  </div>
+  <div class="content">
+    <h2>Welcome to our site</h2>
+    <p>This content overlaps with the sidebar because of absolute positioning.</p>
+    <button class="cta-btn">Click Me (broken)</button>
+  </div>
+  <div class="sidebar">
+    <h3>Sidebar</h3>
+    <p>This overlaps with main content.</p>
+  </div>
+  <footer><p>&copy; 2026 Broken Site</p></footer>
+</body>
+</html>

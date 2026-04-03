@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rithvicca — Web Developer for Hire</title>
+  <meta name="description" content="Freelance web developer specializing in landing pages, web apps, bug fixes, and custom tools. Fast, affordable, professional.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #1a1a1a; background: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Nav */
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; position: sticky; top: 0; background: #fff; z-index: 10; border-bottom: 1px solid #f0f0f0; }
+    nav .logo { font-size: 18px; font-weight: 700; }
+    nav .logo span { color: #4f46e5; }
+    nav ul { list-style: none; display: flex; gap: 24px; }
+    nav ul a { font-size: 14px; color: #666; }
+    nav ul a:hover { color: #4f46e5; }
+    .hire-btn { background: #4f46e5; color: #fff !important; padding: 8px 20px; border-radius: 6px; font-size: 14px; }
+    .hire-btn:hover { background: #4338ca; }
+
+    /* Hero */
+    .hero { max-width: 680px; margin: 0 auto; text-align: center; padding: 100px 20px 80px; }
+    .hero .tag { display: inline-block; background: #eef2ff; color: #4f46e5; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 20px; }
+    .hero h1 { font-size: 42px; line-height: 1.2; margin-bottom: 16px; }
+    .hero h1 span { color: #4f46e5; }
+    .hero p { font-size: 17px; color: #666; line-height: 1.6; margin-bottom: 28px; }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: #4f46e5; color: #fff; padding: 14px 28px; border-radius: 8px; font-size: 15px; font-weight: 600; }
+    .btn-primary:hover { background: #4338ca; }
+    .btn-secondary { border: 1px solid #ddd; padding: 14px 28px; border-radius: 8px; font-size: 15px; color: #555; }
+    .btn-secondary:hover { border-color: #4f46e5; color: #4f46e5; }
+
+    /* Services */
+    .section { max-width: 960px; margin: 0 auto; padding: 80px 20px; }
+    .section-title { text-align: center; font-size: 28px; margin-bottom: 8px; }
+    .section-sub { text-align: center; color: #888; font-size: 15px; margin-bottom: 48px; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .service-card { border: 1px solid #f0f0f0; border-radius: 12px; padding: 28px; transition: box-shadow 0.2s; }
+    .service-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .service-card .icon { font-size: 28px; margin-bottom: 12px; }
+    .service-card h3 { font-size: 17px; margin-bottom: 8px; }
+    .service-card p { font-size: 14px; color: #777; line-height: 1.5; }
+    .service-card .price { margin-top: 12px; font-weight: 700; color: #4f46e5; font-size: 14px; }
+
+    /* Projects */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .project-card { border: 1px solid #f0f0f0; border-radius: 12px; overflow: hidden; transition: box-shadow 0.2s; }
+    .project-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .project-thumb { height: 180px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; font-size: 48px; }
+    .project-info { padding: 20px; }
+    .project-info h3 { font-size: 16px; margin-bottom: 6px; }
+    .project-info p { font-size: 13px; color: #777; line-height: 1.5; }
+    .project-tags { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+    .project-tags span { background: #f0f0f0; padding: 4px 10px; border-radius: 4px; font-size: 11px; color: #555; }
+
+    /* Process */
+    .process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; text-align: center; }
+    .step-num { width: 40px; height: 40px; background: #4f46e5; color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 12px; }
+    .process-steps h3 { font-size: 15px; margin-bottom: 6px; }
+    .process-steps p { font-size: 13px; color: #777; }
+
+    /* Contact */
+    .contact-section { background: #f8f9fa; }
+    .contact-inner { max-width: 520px; margin: 0 auto; padding: 80px 20px; }
+    .contact-inner form { display: flex; flex-direction: column; gap: 12px; }
+    .contact-inner input, .contact-inner textarea { padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; font-family: inherit; }
+    .contact-inner input:focus, .contact-inner textarea:focus { outline: none; border-color: #4f46e5; }
+    .contact-inner textarea { height: 120px; resize: vertical; }
+    .contact-inner button { background: #4f46e5; color: #fff; border: none; padding: 14px; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: 600; }
+    .contact-inner button:hover { background: #4338ca; }
+
+    /* Footer */
+    footer { text-align: center; padding: 32px 20px; color: #aaa; font-size: 13px; border-top: 1px solid #f0f0f0; }
+    footer a { color: #4f46e5; }
+
+    /* Mobile */
+    @media (max-width: 640px) {
+      nav ul { display: none; }
+      .hero h1 { font-size: 30px; }
+      .hero { padding: 60px 20px 50px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Rithvicca<span>.</span></div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="hire-btn">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="tag">✦ Available for freelance work</div>
+  <h1>I build <span>fast, clean websites</span> that get results</h1>
+  <p>Freelance web developer helping small businesses and startups get online with professional landing pages, web tools, and bug-free code.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary">Get a Free Quote</a>
+    <a href="#projects" class="btn-secondary">View My Work</a>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div class="section" id="services">
+  <h2 class="section-title">What I Can Do For You</h2>
+  <p class="section-sub">Professional web development services at freelancer-friendly prices</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="icon">🌐</div>
+      <h3>Landing Pages</h3>
+      <p>Custom responsive websites for your business. Mobile-friendly, fast-loading, designed to convert visitors into customers.</p>
+      <div class="price">From $150</div>
+    </div>
+    <div class="service-card">
+      <div class="icon">✉️</div>
+      <h3>Email Templates</h3>
+      <p>Branded HTML email templates that look great in every inbox. Compatible with Mailchimp, ConvertKit, and more.</p>
+      <div class="price">From $75</div>
+    </div>
+    <div class="service-card">
+      <div class="icon">📋</div>
+      <h3>Forms & Surveys</h3>
+      <p>Custom contact forms, booking forms, and surveys with validation and backend data collection.</p>
+      <div class="price">From $75</div>
+    </div>
+    <div class="service-card">
+      <div class="icon">🔧</div>
+      <h3>Bug Fixes</h3>
+      <p>Fix broken layouts, mobile issues, slow loading, CSS problems, and JavaScript errors on your existing site.</p>
+      <div class="price">From $30</div>
+    </div>
+    <div class="service-card">
+      <div class="icon">⚡</div>
+      <h3>Web Tools & Calculators</h3>
+      <p>Custom interactive tools — calculators, converters, quote generators — to embed on your website.</p>
+      <div class="price">From $100</div>
+    </div>
+    <div class="service-card">
+      <div class="icon">🚀</div>
+      <h3>Full Website</h3>
+      <p>Complete multi-page website with all the essentials — homepage, about, services, contact, and more.</p>
+      <div class="price">From $400</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="section" id="projects">
+  <h2 class="section-title">Recent Projects</h2>
+  <p class="section-sub">Real work, real results</p>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-thumb" style="background:#fef3c7;">🍝</div>
+      <div class="project-info">
+        <h3>Bella's Kitchen — Restaurant Landing Page</h3>
+        <p>Full responsive landing page with menu, reviews, reservation form, and smooth scroll navigation.</p>
+        <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive</span></div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb" style="background:#ede9fe;">✉️</div>
+      <div class="project-info">
+        <h3>Newsletter Email Template</h3>
+        <p>Branded HTML email with 2-column layout, CTA buttons, and promo banner. Works across all email clients.</p>
+        <div class="project-tags"><span>HTML Email</span><span>Responsive</span><span>Cross-client</span></div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb" style="background:#e0f2fe;">📋</div>
+      <div class="project-info">
+        <h3>Contact Form with Backend</h3>
+        <p>Custom styled form with real-time validation, error handling, success states, and server-side data storage.</p>
+        <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span></div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb" style="background:#fce7f3;">🔧</div>
+      <div class="project-info">
+        <h3>Website Bug Fix — Before & After</h3>
+        <p>Took a broken website with layout issues, invisible links, and mobile problems — fixed everything.</p>
+        <div class="project-tags"><span>CSS Fixes</span><span>Responsive</span><span>Debugging</span></div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb" style="background:#dcfce7;">💰</div>
+      <div class="project-info">
+        <h3>Tip Calculator Tool</h3>
+        <p>Interactive tip calculator with percentage selection, bill splitting, and live results. Clean mobile UI.</p>
+        <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Interactive</span></div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb" style="background:#f0fdf4;">🔄</div>
+      <div class="project-info">
+        <h3>Unit Converter — Full Stack App</h3>
+        <p>Full-stack unit converter with REST API, SQLite database, live currency rates, and cloud deployment.</p>
+        <div class="project-tags"><span>Full Stack</span><span>Node.js</span><span>SQLite</span><span>API</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<div class="section" id="process">
+  <h2 class="section-title">How It Works</h2>
+  <p class="section-sub">Simple, transparent, stress-free</p>
+  <div class="process-steps">
+    <div>
+      <div class="step-num">1</div>
+      <h3>Tell Me What You Need</h3>
+      <p>Fill out the form or message me with your project details.</p>
+    </div>
+    <div>
+      <div class="step-num">2</div>
+      <h3>Get a Free Quote</h3>
+      <p>I'll reply within 24 hours with a clear price and timeline.</p>
+    </div>
+    <div>
+      <div class="step-num">3</div>
+      <h3>I Build It</h3>
+      <p>You'll see progress updates. Revisions included.</p>
+    </div>
+    <div>
+      <div class="step-num">4</div>
+      <h3>Launch & Deliver</h3>
+      <p>You get all files, deployed and ready to go.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <h2 class="section-title">Let's Work Together</h2>
+    <p class="section-sub">Tell me about your project — I'll get back to you within 24 hours</p>
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Email Address" required>
+      <input type="text" id="subject" placeholder="Project Type (e.g. Landing Page, Bug Fix)">
+      <textarea id="message" placeholder="Describe your project..." required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 Rithvicca. Built with HTML, CSS & JavaScript. <a href="https://github.com/rit2" target="_blank">GitHub</a>
+</footer>
+
+<script>
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// Contact form
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('name').value;
+  this.innerHTML = '<p style="text-align:center;padding:40px;font-size:18px;color:#4f46e5;font-weight:600">✓ Thanks ' + name + '! I\'ll reply within 24 hours.</p>';
+});
+</script>
+
+</body>
+</html>

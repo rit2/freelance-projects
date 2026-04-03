@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bug Fix — Before vs After</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, sans-serif; background: #111; color: #fff; text-align: center; padding: 20px; }
+    h1 { margin: 20px 0 8px; font-size: 28px; }
+    p { color: #888; margin-bottom: 24px; }
+    .frames { display: flex; gap: 16px; height: 80vh; }
+    .frame { flex: 1; border-radius: 8px; overflow: hidden; border: 2px solid #333; }
+    .frame-label { padding: 10px; font-weight: bold; font-size: 14px; }
+    .frame-label.bad { background: #dc2626; }
+    .frame-label.good { background: #16a34a; }
+    iframe { width: 100%; height: calc(100% - 38px); border: none; background: #fff; }
+    @media (max-width: 768px) { .frames { flex-direction: column; height: auto; } iframe { height: 400px; } }
+  </style>
+</head>
+<body>
+  <h1>Website Bug Fix Service</h1>
+  <p>See the difference — broken vs fixed</p>
+  <div class="frames">
+    <div class="frame">
+      <div class="frame-label bad">❌ BEFORE — Broken</div>
+      <iframe src="before.html"></iframe>
+    </div>
+    <div class="frame">
+      <div class="frame-label good">✅ AFTER — Fixed</div>
+      <iframe src="after.html"></iframe>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bella's Kitchen — Italian Restaurant</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Georgia', serif; color: #2c2c2c; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Nav */
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 40px; background: #fff; position: sticky; top: 0; z-index: 10; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    nav .logo { font-size: 22px; font-weight: bold; color: #b8860b; }
+    nav ul { list-style: none; display: flex; gap: 24px; }
+    nav ul a { font-size: 14px; font-family: sans-serif; color: #555; }
+    nav ul a:hover { color: #b8860b; }
+    .nav-cta { background: #b8860b; color: #fff !important; padding: 8px 20px; border-radius: 4px; font-family: sans-serif; }
+
+    /* Hero */
+    .hero { background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200') center/cover; color: #fff; text-align: center; padding: 120px 20px; }
+    .hero h1 { font-size: 48px; margin-bottom: 16px; }
+    .hero p { font-size: 18px; font-family: sans-serif; margin-bottom: 28px; opacity: 0.9; }
+    .btn { display: inline-block; background: #b8860b; color: #fff; padding: 14px 32px; border-radius: 4px; font-family: sans-serif; font-size: 16px; }
+    .btn:hover { background: #9a7209; }
+
+    /* Sections */
+    section { padding: 80px 40px; max-width: 1000px; margin: 0 auto; }
+    section h2 { text-align: center; font-size: 32px; margin-bottom: 12px; }
+    .subtitle { text-align: center; font-family: sans-serif; color: #777; margin-bottom: 48px; font-size: 15px; }
+
+    /* Menu */
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .menu-item { border: 1px solid #eee; border-radius: 8px; padding: 24px; }
+    .menu-item h3 { font-size: 18px; margin-bottom: 6px; }
+    .menu-item .price { color: #b8860b; font-family: sans-serif; font-weight: bold; font-size: 16px; }
+    .menu-item p { font-family: sans-serif; font-size: 14px; color: #777; margin-top: 6px; }
+
+    /* Testimonials */
+    .testimonials { background: #faf8f5; padding: 80px 40px; }
+    .testimonials .inner { max-width: 1000px; margin: 0 auto; }
+    .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .review { background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .review p { font-family: sans-serif; font-size: 14px; color: #555; line-height: 1.6; }
+    .review .author { margin-top: 12px; font-weight: bold; font-size: 14px; }
+    .stars { color: #b8860b; margin-bottom: 8px; }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .contact-grid form { display: flex; flex-direction: column; gap: 12px; }
+    .contact-grid input, .contact-grid textarea { padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; font-family: sans-serif; }
+    .contact-grid textarea { height: 120px; resize: vertical; }
+    .contact-grid button { background: #b8860b; color: #fff; border: none; padding: 14px; border-radius: 4px; font-size: 16px; cursor: pointer; }
+    .info p { font-family: sans-serif; font-size: 15px; color: #555; margin-bottom: 12px; line-height: 1.6; }
+    .info strong { color: #2c2c2c; }
+
+    /* Footer */
+    footer { background: #2c2c2c; color: #aaa; text-align: center; padding: 32px 20px; font-family: sans-serif; font-size: 13px; }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .hero h1 { font-size: 32px; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Bella's Kitchen</div>
+  <ul>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Reserve</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <h1>Authentic Italian Dining</h1>
+  <p>Fresh ingredients, family recipes, unforgettable flavors since 1998</p>
+  <a href="#contact" class="btn">Reserve a Table</a>
+</div>
+
+<section id="menu">
+  <h2>Our Menu</h2>
+  <p class="subtitle">Handcrafted dishes made fresh daily</p>
+  <div class="menu-grid">
+    <div class="menu-item"><h3>Margherita Pizza</h3><span class="price">$14</span><p>San Marzano tomatoes, fresh mozzarella, basil</p></div>
+    <div class="menu-item"><h3>Fettuccine Alfredo</h3><span class="price">$16</span><p>House-made pasta, parmesan cream sauce</p></div>
+    <div class="menu-item"><h3>Grilled Salmon</h3><span class="price">$22</span><p>Lemon herb butter, seasonal vegetables</p></div>
+    <div class="menu-item"><h3>Tiramisu</h3><span class="price">$9</span><p>Classic Italian dessert with espresso and mascarpone</p></div>
+    <div class="menu-item"><h3>Caesar Salad</h3><span class="price">$11</span><p>Romaine, house croutons, parmesan, anchovy dressing</p></div>
+    <div class="menu-item"><h3>Bruschetta</h3><span class="price">$10</span><p>Toasted bread, tomato, garlic, fresh basil, olive oil</p></div>
+  </div>
+</section>
+
+<div class="testimonials" id="reviews">
+  <div class="inner">
+    <h2>What Our Guests Say</h2>
+    <p class="subtitle">Real reviews from real customers</p>
+    <div class="review-grid">
+      <div class="review"><div class="stars">★★★★★</div><p>"Best Italian food in town. The pasta is incredible and the staff is so welcoming."</p><div class="author">— Sarah M.</div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>"We come here every anniversary. Never disappoints. The tiramisu is a must-try."</p><div class="author">— James R.</div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>"Cozy atmosphere, great wine selection, and the pizza rivals anything I had in Rome."</p><div class="author">— Maria L.</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="contact">
+  <h2>Reserve a Table</h2>
+  <p class="subtitle">Call us or fill out the form below</p>
+  <div class="contact-grid">
+    <form id="reserveForm">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Email" required>
+      <input type="tel" placeholder="Phone">
+      <input type="date" required>
+      <textarea placeholder="Special requests..."></textarea>
+      <button type="submit">Send Reservation</button>
+    </form>
+    <div class="info">
+      <p><strong>Address:</strong><br>123 Main Street, Downtown</p>
+      <p><strong>Hours:</strong><br>Tue–Sun: 11am – 10pm<br>Monday: Closed</p>
+      <p><strong>Phone:</strong><br>(555) 123-4567</p>
+      <p><strong>Email:</strong><br>hello@bellaskitchen.com</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Bella's Kitchen. All rights reserved.
+</footer>
+
+<script>
+document.getElementById('reserveForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  this.innerHTML = '<p style="text-align:center;padding:40px;font-family:sans-serif;color:#b8860b;font-size:18px">✓ Reservation request sent! We\'ll confirm shortly.</p>';
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+
+</body>
+</html>
